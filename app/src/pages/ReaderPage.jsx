@@ -92,6 +92,25 @@ export default function ReaderPage() {
 
   const stepPath = useCallback((i) => `/module/${moduleIndex + 1}/${i + 1}`, [moduleIndex]);
 
+  // Смена роли в шапке начинает ветку заново: первый раздел, прогресс с нуля.
+  // Замечание заказчицы 20.11: «Մոդուլներում որտեղ դերը փոխում ես, վերևի
+  // պռոգրեսը պետքա էլի 0 լինի». Раньше номер раздела оставался прежним, а
+  // процент брался из сохранённого для другой роли — у веток разный состав
+  // разделов, и полоска показывала чужое место.
+  const swapRole = useCallback(
+    (id) => {
+      const sc = scopeOf(moduleIndex, id);
+      update((prev) => ({
+        role: { ...prev.role, [moduleIndex]: id },
+        maxStep: { ...prev.maxStep, [sc]: 0 },
+        lastStep: { ...prev.lastStep, [sc]: 0 },
+      }));
+      navigate(stepPath(0), { replace: true });
+      scrollTop();
+    },
+    [update, moduleIndex, navigate, stepPath, scrollTop],
+  );
+
   // Bounce an out-of-range or locked URL to the section the learner has earned.
   useEffect(() => {
     if (!hasContent || pickingRole) return;
@@ -209,7 +228,7 @@ export default function ReaderPage() {
         {needsRole && role && (
           <button
             className="ms-role-swap"
-            onClick={() => pickRole(role === 'parent' ? 'teacher' : 'parent')}
+            onClick={() => swapRole(role === 'parent' ? 'teacher' : 'parent')}
             title="Փոխել դերը"
           >
             <span className="ms-role-swap-now">{ROLES.find((r) => r.id === role)?.label}</span>

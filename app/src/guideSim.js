@@ -177,9 +177,13 @@ function ruFor(enSegs, ruFull, index) {
 // Регулярка захватывает латиницу до скобки целиком, и в начало пути иногда
 // попадает конец предыдущей фразы: «Google / Gmail. Google Account › …»,
 // «Facebook. Settings › …». Название экрана — то, что после последней точки.
+// ⚠ То же с дефисом-разделителем: «Facebook - Settings › …». До 20.11 там
+// стояло длинное тире, и регулярка на нём останавливалась сама; тире по
+// просьбе заказчицы заменены короткими, а дефис — обычный символ пути.
 const cleanHead = (s) => {
-  const i = s.lastIndexOf('. ');
-  return i >= 0 ? s.slice(i + 2).trim() : s;
+  const i = Math.max(s.lastIndexOf('. '), s.lastIndexOf(' - '));
+  if (i < 0) return s;
+  return s.slice(i + (s.startsWith(' - ', i) ? 3 : 2)).trim();
 };
 
 /** Один шаг гайда → экраны симулятора. */

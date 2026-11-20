@@ -161,8 +161,8 @@ export default function GuideSimulator({ guide, onComplete }) {
       {!finished && sc.ru && (
         <p style={{ margin: '14px 0 0', textAlign: 'center', fontSize: 12.5, color: '#6E7787' }}>
           {lang === 'ru' && sc.ruTarget
-            ? <>{sc.ruTarget} — «{sc.target}»</>
-            : <>{sc.target} — «{sc.ru}»</>}
+            ? <>{sc.ruTarget} - «{sc.target}»</>
+            : <>{sc.target} - «{sc.ru}»</>}
         </p>
       )}
     </div>
@@ -229,7 +229,7 @@ function WindowBar({ skin }) {
     <div style={{ display: 'flex', alignItems: 'center', padding: '0 0 0 12px', background: skin.side, borderBottom: `1px solid ${skin.sep}` }}>
       <Glyph name="gear" size={12} color="#1A1A1A" width={2} />
       <span style={{ flex: 1, marginLeft: 8, fontSize: 11.5, color: '#1A1A1A' }}>Settings</span>
-      {['—', '▢', '✕'].map((c) => <span key={c} style={{ width: 34, height: 28, display: 'grid', placeItems: 'center', fontSize: 11, color: '#1A1A1A' }}>{c}</span>)}
+      {['-', '▢', '✕'].map((c) => <span key={c} style={{ width: 34, height: 28, display: 'grid', placeItems: 'center', fontSize: 11, color: '#1A1A1A' }}>{c}</span>)}
     </div>
   );
 }

@@ -90,19 +90,19 @@ export const M3 = {
         ] },
         { k: "h", text: "Ինչպես միացնել 2FA հիմնական ծառայություններում" },
         { k: "guide", name: "Google / Gmail", sub: "Google Account › Security", steps: [
-          "Google / Gmail — Google Account › Security › 2-Step Verification › Get started (рус. «Аккаунт Google › Безопасность › Двухэтапная аутентификация › Начать»)՝ ընտրեք Authenticator app (рус. «приложение Authenticator») կամ հեռախոս։"
+          "Google / Gmail - Google Account › Security › 2-Step Verification › Get started (рус. «Аккаунт Google › Безопасность › Двухэтапная аутентификация › Начать»)՝ ընտրեք Authenticator app (рус. «приложение Authenticator») կամ հեռախոս։"
         ] },
         { k: "guide", name: "Apple ID", sub: "Sign-In & Security", steps: [
-          "Apple ID — Settings › [ձեր անունը] › Sign-In & Security › Two-Factor Authentication › Turn On (рус. «Настройки › [ваше имя] › Вход и безопасность › Двухфакторная аутентификация › Включить»)։"
+          "Apple ID - Settings › [ձեր անունը] › Sign-In & Security › Two-Factor Authentication › Turn On (рус. «Настройки › [ваше имя] › Вход и безопасность › Двухфакторная аутентификация › Включить»)։"
         ] },
         { k: "guide", name: "Instagram", sub: "Accounts Center", steps: [
-          "Instagram — Profile › ☰ › Accounts Center › Password and security › Two-factor authentication (рус. «Профиль › ☰ › Центр аккаунтов › Пароль и безопасность › Двухфакторная аутентификация»)՝ ընտրեք Authentication app (recommended) (рус. «приложение для аутентификации (рекомендуется)»)։"
+          "Instagram - Profile › ☰ › Accounts Center › Password and security › Two-factor authentication (рус. «Профиль › ☰ › Центр аккаунтов › Пароль и безопасность › Двухфакторная аутентификация»)՝ ընտրեք Authentication app (recommended) (рус. «приложение для аутентификации (рекомендуется)»)։"
         ] },
         { k: "guide", name: "Facebook", sub: "Accounts Center", steps: [
-          "Facebook — Settings › Accounts Center › Password and security › Two-factor authentication (рус. «Настройки › Центр аккаунтов › Пароль и безопасность › Двухфакторная аутентификация»)՝ ընտրեք Authentication app (рус. «приложение для аутентификации») կամ security key (рус. «ключ безопасности»)։"
+          "Facebook - Settings › Accounts Center › Password and security › Two-factor authentication (рус. «Настройки › Центр аккаунтов › Пароль и безопасность › Двухфакторная аутентификация»)՝ ընտրեք Authentication app (рус. «приложение для аутентификации») կամ security key (рус. «ключ безопасности»)։"
         ] },
         { k: "guide", name: "Microsoft", sub: "account.microsoft.com › Security", steps: [
-          "Microsoft — account.microsoft.com › Security › Two-step verification (рус. «account.microsoft.com › Безопасность › Двухшаговая проверка»)։"
+          "Microsoft - account.microsoft.com › Security › Two-step verification (рус. «account.microsoft.com › Безопасность › Двухшаговая проверка»)։"
         ] },
         { k: "note", title: "Կարևոր", text: "Պահեք backup codes (рус. «резервные коды») ապահով տեղում՝ սարքը կորցնելու դեպքում մուտքը վերականգնելու համար։ Նախ պաշտպանեք էլ. փոստը, քանի որ այն մուտք է մյուս հաշիվների գաղտնաբառերը վերականգնելու։", big: true }
       ] },
@@ -342,13 +342,13 @@ export const M3 = {
           { title: "CyberChat", meta: "Անվճար, անանուն տեխնիկական, իրավական և հոգեբանական աջակցություն երեխաների և դեռահասների հարցերով։", url: "https://chat.cyberhub.am" },
           // «Առաջին Յունիսեֆը ճիշտ ա սաղ, վերնագրի վերջում կետն ա հանվում,
           // նկարագրությունը՝ տակից».
-          { title: "UNICEF Հայաստան — «Երեխաները և թվային աշխարհը»", meta: "Ծնողների համար նախատեսված բաժին՝ առցանց անվտանգության շուրջ։", url: "https://www.unicef.org/armenia/%D5%A5%D6%80%D5%A5%D5%AD%D5%A1%D5%B6%D5%A5%D6%80%D5%A8-%D6%87-%D5%A9%D5%BE%D5%A1%D5%B5%D5%AB%D5%B6-%D5%A1%D5%B7%D5%AD%D5%A1%D6%80%D5%B0%D5%A8" },
+          { title: "UNICEF Հայաստան - «Երեխաները և թվային աշխարհը»", meta: "Ծնողների համար նախատեսված բաժին՝ առցանց անվտանգության շուրջ։", url: "https://www.unicef.org/armenia/%D5%A5%D6%80%D5%A5%D5%AD%D5%A1%D5%B6%D5%A5%D6%80%D5%A8-%D6%87-%D5%A9%D5%BE%D5%A1%D5%B5%D5%AB%D5%B6-%D5%A1%D5%B7%D5%AD%D5%A1%D6%80%D5%B0%D5%A8" },
           // Было ЮНИСЕФ (ECA), 404 — заменено её материалом.
-          { title: "ЮНИСЕФ (Узбекистан) — «Защита детей в интернете»", meta: "О безопасности детей в цифровом пространстве.", url: "https://www.unicef.org/uzbekistan/%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%BD%D1%8B%D0%B5-%D0%B7%D0%B0%D0%BC%D0%B5%D1%82%D0%BA%D0%B8/%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0-%D0%B4%D0%B5%D1%82%D0%B5%D0%B9-%D0%B2-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82%D0%B5" },
-          { title: "Kaspersky — «Советы по созданию уникальных надежных паролей»", meta: "О паролях, менеджерах паролей и двухфакторной аутентификации։", url: "https://www.kaspersky.ru/resource-center/threats/how-to-create-a-strong-password" },
-          { title: "Have I Been Pwned — արտահոսքի ստուգում", meta: "Ստուգեք, արդյոք Ձեր էլ. փոստը հայտնվել է որևէ հայտնի՝ տվյալների արտահոսքում։", url: "https://haveibeenpwned.com" },
+          { title: "ЮНИСЕФ (Узбекистан) - «Защита детей в интернете»", meta: "О безопасности детей в цифровом пространстве.", url: "https://www.unicef.org/uzbekistan/%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%BD%D1%8B%D0%B5-%D0%B7%D0%B0%D0%BC%D0%B5%D1%82%D0%BA%D0%B8/%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0-%D0%B4%D0%B5%D1%82%D0%B5%D0%B9-%D0%B2-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82%D0%B5" },
+          { title: "Kaspersky - «Советы по созданию уникальных надежных паролей»", meta: "О паролях, менеджерах паролей и двухфакторной аутентификации։", url: "https://www.kaspersky.ru/resource-center/threats/how-to-create-a-strong-password" },
+          { title: "Have I Been Pwned - արտահոսքի ստուգում", meta: "Ստուգեք, արդյոք Ձեր էլ. փոստը հայտնվել է որևէ հայտնի՝ տվյալների արտահոսքում։", url: "https://haveibeenpwned.com" },
           // Адрес дала Анаит; «Տեքստից հանենք Google/Microsoft Authenticator —».
-          { title: "Authenticator app — 2FA-ի համար", meta: "SMS-ից ավելի ապահով երկրորդ գործոն բոլոր հաշիվների համար։", url: "https://zapier.com/blog/best-authenticator-apps/" }
+          { title: "Authenticator app - 2FA-ի համար", meta: "SMS-ից ավելի ապահով երկրորդ գործոն բոլոր հաշիվների համար։", url: "https://zapier.com/blog/best-authenticator-apps/" }
         ] },
         { k: "h", text: "Աջակցող նյութեր" },
         { k: "links", items: [

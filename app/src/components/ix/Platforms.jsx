@@ -114,7 +114,7 @@ export function Matrix({ block: b, done, onDone, R }) {
           <p className="ix-mx-pl-line">
             <AppTile name={pls[col]} />
             <b>{pls[col]}</b>
-            {' — '}
+            {' - '}
             {rows.map((r, i) => i).filter((i) => has[i][col]).map((i, k) => (
               <Fragment key={i}>
                 {k > 0 && ', '}
