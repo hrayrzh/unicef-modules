@@ -16,6 +16,8 @@ import { Glyph, glyphFor, skinFor } from './simSkins';
  * компьютера или телевизор консоли, со своими цветами и иконками.
  * Внутри симулятора по-прежнему нет движения — см. CLAUDE.md.
  */
+const plainStep = (t = '') => t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1');
+
 export default function GuideSimulator({ guide, onComplete }) {
   const screens = useMemo(() => buildScenario(guide), [guide]);
   const [at, setAt] = useState(0);
@@ -39,14 +41,17 @@ export default function GuideSimulator({ guide, onComplete }) {
   // Reaching the last screen is what credits the guide (Block.jsx › credit).
   useEffect(() => { if (finished) onComplete?.(); }, [finished, onComplete]);
   const sc = finished ? null : screens[at];
-  const step = finished ? null : guide.steps[sc.stepIndex];
+  // В тексте шага может стоять ссылка `[подпись](адрес)` (PlayStation, 29.11).
+  // Во вкладке текста её рисует Block.jsx; здесь разметка не разбирается,
+  // поэтому показываем одну подпись — иначе на экране были бы скобки и адрес.
+  const step = finished ? null : plainStep(guide.steps[sc.stepIndex]);
 
   const DONE_TEXT = 'Այս ուղեցույցի բոլոր քայլերն անցել եք սիմուլյատորի վրա։';
   // Шаги разной длины, и блок задания менял высоту на каждом переходе —
   // устройство под ним прыгало вверх-вниз. Самый длинный текст держит высоту
   // невидимой копией, актуальный текст лежит поверх: блок больше не дышит.
   const tallest = useMemo(
-    () => [...(guide.steps || []), DONE_TEXT].reduce((a, b) => (b.length > a.length ? b : a), ''),
+    () => [...(guide.steps || []).map(plainStep), DONE_TEXT].reduce((a, b) => (b.length > a.length ? b : a), ''),
     [guide],
   );
 
