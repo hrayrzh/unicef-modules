@@ -34,7 +34,7 @@ const TWOFA_BLOCKS = [
         "Google / Gmail - Google Account › Security › 2-Step Verification › Get started (рус. «Аккаунт Google › Безопасность › Двухэтапная аутентификация › Начать»)՝ ընտրեք Authenticator app (рус. «приложение Authenticator») կամ հեռախոս։"
       ] },
       { k: "guide", name: "Apple ID", sub: "Sign-In & Security", steps: [
-        "Apple ID - Settings › [ձեր անունը] › Sign-In & Security › Two-Factor Authentication › Turn On (рус. «Настройки › [ваше имя] › Вход и безопасность › Двухфакторная аутентификация › Включить»)։"
+        "Apple ID - Settings › [your name] › Sign-In & Security › Two-Factor Authentication › Turn On (рус. «Настройки › [ваше имя] › Вход и безопасность › Двухфакторная аутентификация › Включить»)։"
       ] },
       { k: "guide", name: "Instagram", sub: "Accounts Center", steps: [
         "Instagram - Profile › ☰ › Accounts Center › Password and security › Two-factor authentication (рус. «Профиль › ☰ › Центр аккаунтов › Пароль и безопасность › Двухфакторная аутентификация»)՝ ընտրեք Authentication app (recommended) (рус. «приложение для аутентификации (рекомендуется)»)։"
