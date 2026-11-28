@@ -166,8 +166,11 @@ const FULL = 'Տեքստն ամբողջությամբ'; // подпись из 5
  * целиком, ячейка — дословный `text` и источник после «–», как в документе.
  * Вид — та же `ms-cmp`, что у обычной таблицы; на телефоне — карточки.
  */
+// Источник платформы по ссылкам: «[A](…) և [B](…)» → две части.
+const srcParts = (src) => (src ? src.split(/(?<=\))\s+և\s+(?=\[)/) : []);
+
 function FullTable({ head, items, R }) {
-  const cell = (it) => `${it.text || (it.settings || []).join(', ')}${it.src ? ` – ${it.src}` : ''}`;
+  const cell = (it) => `${it.text || (it.settings || []).join(', ')}${it.src ? ` – ${srcParts(it.src).join(' • ')}` : ''}`;
   return (
     <details className="ix-full">
       <summary><Icon name="next" size={14} strokeWidth={2.4} />{FULL}</summary>
@@ -263,12 +266,15 @@ export function Toggles({ block: b, done, onDone, R }) {
               </li>
             ))}
           </ul>
-          {it.src && (
-            <p className="ix-tg-src">
+          {/* Две ссылки у одной платформы (Minecraft, PUBG) — отдельными
+              строками: между ними стояло «և», которое терялось среди
+              подчёркнутых названий («և-ը չի երևում, գուցե կետերով գրենք՞»). */}
+          {srcParts(it.src).map((part, k) => (
+            <p key={k} className="ix-tg-src">
               <Icon name="link" size={15} />
-              <span>{R(it.src)}</span>
+              <span>{R(part)}</span>
             </p>
-          )}
+          ))}
         </div>
       </div>
       {b.head && <FullTable head={b.head} items={items} R={R} />}

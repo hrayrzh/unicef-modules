@@ -65,77 +65,101 @@ export function Merge({ block: b, done, onDone, R }) {
 }
 
 /**
- * `maturity` — участие растёт с возрастом (тот же файл, «Երեխայի
- * վերաբերյալ բովանդակություն հրապարակելուց առաջ…»): ползунок от малыша к
- * подростку. Фигура растёт, облачко её голоса — тоже, на карточке решений
- * загораются галочки; предложения абзаца открываются по мере движения.
- * Засчитывается, когда ползунок дошёл до конца.
+ * `maturity` — три шага перед публикацией («Երեխայի վերաբերյալ
+ * բովանդակություն հրապարակելուց առաջ…», модуль 5, «Թվային հետք»).
  *
- * Поля: `text`.
+ * ⚠ До 28.11 здесь был ползунок возраста: фигура росла от малыша к
+ * подростку, и предложения открывались по ходу. Заказчица: с ползунком
+ * абзац читается так, будто советоваться перед публикацией надо с малышом —
+ * «ընչը աբսուրդ է… Գուցե ուրիշ անիմացիա անենք՞». Возраст из сцены убран.
+ *
+ * Теперь: пост ждёт публикации, под сценой три шага — по одному на
+ * предложение абзаца. Шаг 1 — взрослый и ребёнок обмениваются репликами;
+ * шаг 2 — голос ребёнка набирает вес (столбики); шаг 3 — над постом
+ * загорается сердце («լավագույն շահը»). Когда пройдены все три, кнопка
+ * публикации получает галочку. Нажимать можно в любом порядке.
+ * Имя блока `maturity` оставлено, чтобы не терять сохранённый прогресс.
+ *
+ * Поля: `text` — абзац из трёх предложений, дословно.
  */
-// Ревью модуля 5: «Շարժեք սահիչը երեխայի… (առանց բութ)».
-const MAT_HINT = 'Շարժեք սահիչը երեխայի տարիքի աճին հետևելու համար։';
+// Тот же оборот, что у `pipeline` («Սեղմեք յուրաքանչյուր գործողության վրա։»).
+const MAT_HINT = 'Սեղմեք յուրաքանչյուր քայլի վրա։';
+const MAT_ICONS = ['msg', 'grow', 'heart'];
 
 export function Maturity({ block: b, done, onDone, R }) {
   const ss = sentences(b.text);
   const N = ss.length;
-  const [v, setV] = useState(done ? 100 : 0);
-  const [ok, setOk] = useState(!!done);
-  useEffect(() => { if (v >= 98) setOk(true); }, [v]);
-  useDone(ok, onDone);
-  const k = Math.max(1, Math.ceil((v / 100) * N));
-  const t = v / 100;
+  const [on, setOn] = useState(() => (done ? ss.map((_, i) => i) : []));
+  const all = on.length >= N;
+  useDone(all, onDone);
+  const has = (i) => on.includes(i);
+  const tap = (i) => setOn((prev) => (prev.includes(i) ? prev : [...prev, i]));
 
   return (
-    <Frame icon={<Icon name="grow" />} hint={MAT_HINT} progress={`${k} / ${N}`} done={ok}>
-      <div className="ix-mat" style={{ '--t': t }}>
-        <svg viewBox="0 0 420 176" className="ix-mat-svg" aria-hidden>
-          <path className="ix-mat-ground" d="M30 164h360" />
-          <g className="ix-mat-kid">
-            <circle cx="120" cy="54" r="17" className="ix-mat-fill" />
-            <path d="M92 164v-50a28 28 0 0156 0v50z" className="ix-mat-fill" />
-            <circle cx="120" cy="54" r="17" className="ix-mat-line" />
-            <path d="M92 164v-50a28 28 0 0156 0v50" className="ix-mat-line" />
+    <Frame icon={<Icon name="post" />} hint={MAT_HINT} progress={`${on.length} / ${N}`} done={all}>
+      <div className={`ix-pre${all ? ' is-all' : ''}`}>
+        <svg viewBox="0 0 420 176" className="ix-pre-svg" aria-hidden>
+          <path className="ix-pre-ground" d="M24 164h372" />
+          {/* взрослый и ребёнок */}
+          <g className="ix-pre-who">
+            <circle cx="62" cy="62" r="15" className="ix-pre-fill" />
+            <path d="M38 164v-54a24 24 0 0148 0v54z" className="ix-pre-fill" />
+            <circle cx="62" cy="62" r="15" className="ix-pre-line" />
+            <path d="M38 164v-54a24 24 0 0148 0v54" className="ix-pre-line" />
+            <circle cx="128" cy="96" r="12" className="ix-pre-fill is-kid" />
+            <path d="M110 164v-34a18 18 0 0136 0v34z" className="ix-pre-fill is-kid" />
+            <circle cx="128" cy="96" r="12" className="ix-pre-line" />
+            <path d="M110 164v-34a18 18 0 0136 0v34" className="ix-pre-line" />
           </g>
-          <g className="ix-mat-say">
-            <path d="M164 30h72a12 12 0 0112 12v26a12 12 0 01-12 12h-50l-18 14 4-14h-8a12 12 0 01-12-12V42a12 12 0 0112-12z" className="ix-mat-bubble" />
-            {[0, 1, 2].map((i) => <path key={i} d={`M176 ${45 + i * 11}h${48 - i * 12}`} className={`ix-mat-l${k > i ? ' is-on' : ''}`} />)}
+          {/* шаг 1 — реплики */}
+          <g className={`ix-pre-talk${has(0) ? ' is-on' : ''}`}>
+            <path d="M72 14h40a9 9 0 019 9v12a9 9 0 01-9 9H92l-12 10 3-10h-11a9 9 0 01-9-9V23a9 9 0 019-9z" className="ix-pre-bubble" />
+            <path d="M74 25h36M74 34h22" className="ix-pre-bl" />
+            <path d="M150 50h36a9 9 0 019 9v10a9 9 0 01-9 9h-18l-14 9 5-9h-9a9 9 0 01-9-9V59a9 9 0 019-9z" className="ix-pre-bubble is-kid" />
+            <path d="M152 61h32M152 69h18" className="ix-pre-bl" />
           </g>
-          <g className="ix-mat-card">
-            <rect x="290" y="44" width="96" height="112" rx="10" className="ix-mat-paper" />
-            {[0, 1, 2].map((i) => {
-              const on = t >= (i + 1) / 3 - 0.02;
-              return (
-                <g key={i} className={on ? 'is-on' : ''}>
-                  <rect x="304" y={62 + i * 30} width="16" height="16" rx="4" className="ix-mat-box" />
-                  <path d={`M307 ${70 + i * 30}l4 4 7-8`} className="ix-mat-tick" />
-                  <path d={`M328 ${70 + i * 30}h44`} className="ix-mat-row" />
-                </g>
-              );
-            })}
+          {/* шаг 2 — голос ребёнка набирает вес */}
+          <g className={`ix-pre-bars${has(1) ? ' is-on' : ''}`}>
+            {[0, 1, 2].map((i) => (
+              <rect key={i} x={158 + i * 14} y={150 - i * 14} width="9" height={14 + i * 14} rx="3" style={{ '--i': i }} className="ix-pre-bar" />
+            ))}
+          </g>
+          {/* пост, ждущий публикации */}
+          <g className="ix-pre-post">
+            <rect x="236" y="34" width="112" height="130" rx="12" className="ix-pre-paper" />
+            <rect x="248" y="46" width="88" height="62" rx="7" className="ix-pre-photo" />
+            <circle cx="320" cy="62" r="6" className="ix-pre-sun" />
+            <path d="M254 102l24-30 18 20 10-11 24 21" className="ix-pre-hill" />
+            <rect x="248" y="122" width="88" height="28" rx="14" className="ix-pre-pub" />
+            <path d="M284 136l6 6 11-12" className="ix-pre-tick" />
+          </g>
+          {/* шаг 3 — лучший интерес ребёнка */}
+          <g className={`ix-pre-heart${has(2) ? ' is-on' : ''}`}>
+            <circle cx="384" cy="40" r="22" className="ix-pre-halo" />
+            <path d="M384 52c-13-9-17-15-17-21a9 9 0 0117-4 9 9 0 0117 4c0 6-4 12-17 21z" className="ix-pre-hr" />
           </g>
         </svg>
-        <div className="ix-mat-range">
-          <span className="ix-mat-end is-small" aria-hidden><Icon name="child" size={16} /></span>
-          <input
-            type="range"
-            min="0"
-            max="100"
-            value={v}
-            onChange={(e) => setV(+e.target.value)}
-            className="ix-range"
-            style={{ '--v': `${v}%` }}
-            aria-label={MAT_HINT}
-          />
-          <span className="ix-mat-end" aria-hidden><Icon name="child" size={24} /></span>
-        </div>
-        <p className="ix-text ix-mat-text" aria-live="polite">
-          {ss.slice(0, k).map((s, i) => (
-            <Fragment key={i}>
-              {i > 0 && ' '}
-              <span className="ix-grow-s">{R(s)}</span>
-            </Fragment>
+        <div className="ix-pre-steps">
+          {ss.map((s, i) => (
+            <button
+              key={i}
+              type="button"
+              className={`ix-pre-btn${has(i) ? ' is-on' : ''}`}
+              onClick={() => tap(i)}
+              aria-pressed={has(i)}
+              aria-label={s}
+            >
+              <span className="ix-pre-n">{i + 1}</span>
+              <Icon name={has(i) ? 'check' : MAT_ICONS[i % MAT_ICONS.length]} size={18} />
+            </button>
           ))}
+        </div>
+        <p className="ix-text ix-pre-text" aria-live="polite">
+          {ss.map((s, i) => (has(i) ? (
+            <Fragment key={i}>
+              <span className="ix-grow-s">{R(s)}</span>{' '}
+            </Fragment>
+          ) : null))}
         </p>
       </div>
     </Frame>

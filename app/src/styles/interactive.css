@@ -1380,6 +1380,7 @@ button.ix-brick:hover { transform: translateY(-2px); filter: brightness(1.04); }
 .ix-tg-row.is-on .ix-sw { background: #1CABE2; }
 .ix-tg-row.is-on .ix-sw i { transform: translateX(18px); }
 .ix-tg-src { display: flex; gap: 8px; align-items: flex-start; margin: 0 16px 14px; font-size: 12.5px; line-height: 1.5; color: #6E7787; overflow-wrap: anywhere; }
+.ix-tg-src + .ix-tg-src { margin-top: -8px; }
 .ix-tg-src > svg { flex-shrink: 0; margin-top: 1px; color: #0F7FA8; }
 /* «Տեքստն ամբողջությամբ» — исходная таблица целиком под блоком. */
 .ix-full { margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(21,26,33,.14); }
@@ -2081,28 +2082,44 @@ button.ix-brick:hover { transform: translateY(-2px); filter: brightness(1.04); }
 .ix-merge-text { margin: 4px 0 0; animation: ixRise .55s cubic-bezier(.2,.85,.2,1) .15s both; }
 
 /* Maturity — взросление. */
-.ix-mat-svg { display: block; width: 100%; max-width: 500px; margin: 0 auto; overflow: visible; }
-.ix-mat-ground { fill: none; stroke: #C9CFD8; stroke-width: 4; stroke-linecap: round; }
-.ix-mat-kid { transform-box: view-box; transform-origin: 120px 164px; transform: scale(calc(.5 + .5 * var(--t))); transition: transform .25s ease-out; }
-.ix-mat-fill { fill: rgba(28,171,226,.22); }
-.ix-mat-line { fill: none; stroke: #2B313A; stroke-width: 3; stroke-linejoin: round; }
-.ix-mat-say {
-  transform-box: view-box; transform-origin: 176px 94px; transition: transform .25s ease-out;
-  transform: translate(calc((1 - var(--t)) * -24px), calc((1 - var(--t)) * 56px)) scale(calc(.32 + .68 * var(--t)));
+/* `maturity` — три шага перед публикацией (28.11; ползунок возраста убран). */
+.ix-pre-svg { display: block; width: 100%; max-width: 500px; margin: 0 auto; overflow: visible; }
+.ix-pre-ground { fill: none; stroke: #C9CFD8; stroke-width: 4; stroke-linecap: round; }
+.ix-pre-fill { fill: rgba(21,26,33,.08); }
+.ix-pre-fill.is-kid { fill: rgba(28,171,226,.22); }
+.ix-pre-line { fill: none; stroke: #2B313A; stroke-width: 3; stroke-linejoin: round; }
+.ix-pre-talk { opacity: .18; transition: opacity .45s ease; }
+.ix-pre-talk.is-on { opacity: 1; }
+.ix-pre-bubble { fill: #fff; stroke: #2B313A; stroke-width: 2.5; stroke-linejoin: round; }
+.ix-pre-bubble.is-kid { transform-box: fill-box; transform-origin: 20% 100%; transform: scale(.7); transition: transform .5s cubic-bezier(.3,1.4,.5,1) .15s; }
+.ix-pre-talk.is-on .ix-pre-bubble.is-kid { transform: scale(1); }
+.ix-pre-bl { fill: none; stroke: rgba(21,26,33,.18); stroke-width: 4; stroke-linecap: round; transition: stroke .4s .2s; }
+.ix-pre-talk.is-on .ix-pre-bl { stroke: #1CABE2; }
+.ix-pre-bar { fill: rgba(21,26,33,.1); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(.3); transition: transform .5s cubic-bezier(.3,1.4,.5,1) calc(var(--i) * 110ms), fill .4s calc(var(--i) * 110ms); }
+.ix-pre-bars.is-on .ix-pre-bar { fill: #1CABE2; transform: scaleY(1); }
+.ix-pre-paper { fill: #fff; stroke: #2B313A; stroke-width: 3; }
+.ix-pre-photo { fill: rgba(28,171,226,.14); }
+.ix-pre-sun { fill: #E8B34B; }
+.ix-pre-hill { fill: none; stroke: #0F7FA8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ix-pre-pub { fill: #fff; stroke: #9AA3B2; stroke-width: 2.5; stroke-dasharray: 5 5; transition: fill .4s, stroke .4s; }
+.ix-pre-tick { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset .45s .2s; }
+.ix-pre.is-all .ix-pre-pub { fill: #1CABE2; stroke: #1CABE2; stroke-dasharray: none; }
+.ix-pre.is-all .ix-pre-tick { stroke-dashoffset: 0; }
+.ix-pre-halo { fill: rgba(217,58,58,.1); transform-box: fill-box; transform-origin: center; transform: scale(.4); opacity: 0; transition: transform .5s cubic-bezier(.3,1.4,.5,1), opacity .4s; }
+.ix-pre-hr { fill: rgba(21,26,33,.1); stroke: #9AA3B2; stroke-width: 2.5; stroke-linejoin: round; transition: fill .4s, stroke .4s; }
+.ix-pre-heart.is-on .ix-pre-halo { transform: scale(1); opacity: 1; }
+.ix-pre-heart.is-on .ix-pre-hr { fill: #D93A3A; stroke: #D93A3A; }
+.ix-pre-steps { display: flex; justify-content: center; gap: 12px; margin: 14px 0 16px; }
+.ix-pre-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 100px; cursor: pointer;
+  border: 1.5px solid rgba(21,26,33,.14); background: #fff; color: #0F7FA8; font: inherit;
+  transition: border-color .2s, background .2s, color .2s, transform .2s;
 }
-.ix-mat-bubble { fill: #fff; stroke: #2B313A; stroke-width: 3; stroke-linejoin: round; }
-.ix-mat-l { fill: none; stroke: rgba(21,26,33,.15); stroke-width: 5; stroke-linecap: round; transition: stroke .4s; }
-.ix-mat-l.is-on { stroke: #1CABE2; }
-.ix-mat-paper { fill: #fff; stroke: #2B313A; stroke-width: 3; }
-.ix-mat-box { fill: #fff; stroke: #9AA3B2; stroke-width: 2.5; transition: fill .3s, stroke .3s; }
-.ix-mat-tick { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .4s .1s; }
-.ix-mat-row { fill: none; stroke: rgba(21,26,33,.15); stroke-width: 5; stroke-linecap: round; }
-.ix-mat-card .is-on .ix-mat-box { fill: #1CABE2; stroke: #1CABE2; }
-.ix-mat-card .is-on .ix-mat-tick { stroke-dashoffset: 0; }
-.ix-mat-card .is-on .ix-mat-row { stroke: rgba(28,171,226,.45); }
-.ix-mat-range { display: flex; align-items: center; gap: 12px; margin: 12px 0 16px; color: #0F7FA8; }
-.ix-mat-end { flex-shrink: 0; display: grid; place-items: center; }
-.ix-mat-text { margin: 0; }
+.ix-pre-btn:focus-visible { outline: 2px solid #1CABE2; outline-offset: 2px; }
+.ix-pre-btn.is-on { background: #1CABE2; border-color: #1CABE2; color: #fff; cursor: default; }
+.ix-pre-n { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .ix-pre-btn:not(.is-on):hover { border-color: #1CABE2; transform: translateY(-2px); } }
+.ix-pre-text { margin: 0; min-height: 1.6em; }
 
 /* Copies — облако, копии, толпа. */
 .ix-cp-stage { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(21,26,33,.08); background-color: #FAFBFC; background-image: radial-gradient(rgba(21,26,33,.07) 1px, transparent 1.2px); background-size: 18px 18px; }
