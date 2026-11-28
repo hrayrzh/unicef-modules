@@ -335,10 +335,7 @@ export const M1 = {
           // Было ЮНИСЕФ (ECA) — на её скриншоте помечено «404». Заменено
           // на узбекский материал, который она дала взамен.
           { title: "ЮНИСЕФ (Узбекистан) - Защита детей в интернете", meta: "О рисках и угрозах в сети и мерах по их предотвращению.", url: "https://www.unicef.org/uzbekistan/%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%BD%D1%8B%D0%B5-%D0%B7%D0%B0%D0%BC%D0%B5%D1%82%D0%BA%D0%B8/%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0-%D0%B4%D0%B5%D1%82%D0%B5%D0%B9-%D0%B2-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82%D0%B5" },
-          { title: "Kaspersky - «Руководство по родительскому контролю»", meta: "Пошаговая настройка для iPhone, Android, Windows и YouTube.", url: "https://www.kaspersky.ru/resource-center/preemptive-safety/family-guide-to-parental-controls" },
-          // ⚠ `url` когда-то стоял снаружи массива — карточка не была
-          // ссылкой, об этом её пометка «Չկա լինկ». Исправлено 09.11.
-          { title: "Линия помощи «Дети онлайн» / Фонд Развития Интернет", meta: "Материалы для родителей (телефон 8-800-25-000-15 - только для России).", url: "https://www.detionline.com" }
+          { title: "Kaspersky - «Руководство по родительскому контролю»", meta: "Пошаговая настройка для iPhone, Android, Windows и YouTube.", url: "https://www.kaspersky.ru/resource-center/preemptive-safety/family-guide-to-parental-controls" }
         ] },
         { k: "h", text: "Աջակցող նյութեր" },
         // Ревью Анаит 2026-11-08: «1֊ին մոդուլի մեջ աջակցող նյութերի կողքի
@@ -348,7 +345,7 @@ export const M1 = {
         // внутри своего пункта — поэтому ссылки у него не было.
         { k: "links", items: [
           { title: "🎧 1. ԿիբեռՉատի փոդքաստ. Երեխաները կիբեռհարձակումների թիրախում", meta: "Սամվել Մարտիրոսյան, Հայկ Մկրտչյան - դիտել փոդքաստը", url: "https://www.youtube.com/watch?v=N5jyTij3d5E&list=PLFA9PMsS4npfe8rxtfwm-18RR0M2OhEuy&index=2" },
-          { title: "📚 2. CyberChat (2026). Ծնողական վերահսկման հավելվածների բացասական կողմը․ առողջ սահմաններ", meta: "Կարդալ բլոգը", url: "https://cyberhub.am/hy/blog/2026/02/19/psy3/" }
+          { title: "📚 2. CyberChat (2026). ", em: "Ծնողական վերահսկման հավելվածների բացասական կողմը․ առողջ սահմաններ", meta: "Կարդալ բլոգը", url: "https://cyberhub.am/hy/blog/2026/02/19/psy3/" }
         ] },
         { k: "p", text: "Մոդուլի յուրաքանչյուր հիմնական պնդում հիմնված է ստորև բերված աղբյուրների վրա։" },
         // №39 — источники раскрываются по наведению, а не занимают экран

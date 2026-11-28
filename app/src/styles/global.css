@@ -372,6 +372,7 @@ button { font-family: inherit; }
 
 /* №39 — источники: компактный список, полное описание раскрывается по
    наведению и по фокусу с клавиатуры. Тултип переиспользует .ms-tip. */
+.ms-aside-foot { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: #6E7787; }
 .ms-src { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
 .ms-src-item { position: relative; }
 .ms-src-link {

@@ -193,7 +193,7 @@ export const M5 = {
             "Սահմանափակել ձայնային հաղորդագրությունները (voice chat, голосовой чат) անծանոթների հետ",
             "սովորեցնել երեխային չհայտնել իրական անունը, գտնվելու վայրը կամ այլ տվյալներ խաղային շփումների ժամանակ",
             "օգտագործել հաշվի անվտանգության միջոցները (ուժեղ գաղտնաբառ, երկփուլային նույնականացում)"
-          ], src: "[privacy.proximabeta.com/portal/privacyPortalDetail/PUBG Mobile/?uuid=3160da42-b45c-4c20-a822-3da17db83ede&type=Parent&language=en](https://privacy.proximabeta.com/portal/privacyPortalDetail/PUBG%20Mobile/?type=Parent&language=en) և [eulaforgames.com/rule/202405280002/GBR](https://eulaforgames.com/rule/202405280002/GBR)" }
+          ], src: "[Privacy Policy | PUBG Mobile](https://pubgmobile.proximabeta.com/privacy.html) և [End User License Agreement | PUBG Mobile](https://eulaforgames.com/rule/202405280002/GBR)" }
         ] }
       ] },
     { label: "Ի՞նչ չհրապարակել", title: "Տեղեկատվության զտում", blocks: [
@@ -359,8 +359,8 @@ export const M5 = {
         ] },
         { k: "h", text: "Աջակցող նյութեր" },
         { k: "links", items: [
-          { title: "🎧 1. CyberChat (2026). Ինչ գիտի համացանցն իմ մասին (Վիկտորիա Օհանյան, Գևորգ Հայրապետյան)", meta: "Դիտել փոդքաստը", url: "https://www.youtube.com/watch?v=Cy183yEoH6U&list=PLFA9PMsS4npfe8rxtfwm-18RR0M2OhEuy&index=4" },
-          { title: "📚 2. CyberChat (2026). Անձնական տվյալներ", meta: "Կարդալ բլոգը", url: "https://cyberhub.am/hy/blog/2026/02/19/leg2/" }
+          { title: "🎧 1. CyberChat (2026). ", em: "Ինչ գիտի համացանցն իմ մասին", tail: " (Վիկտորիա Օհանյան, Գևորգ Հայրապետյան)", meta: "Դիտել փոդքաստը", url: "https://www.youtube.com/watch?v=Cy183yEoH6U&list=PLFA9PMsS4npfe8rxtfwm-18RR0M2OhEuy&index=4" },
+          { title: "📚 2. CyberChat (2026). ", em: "Անձնական տվյալներ", meta: "Կարդալ բլոգը", url: "https://cyberhub.am/hy/blog/2026/02/19/leg2/" }
         ] },
         { k: "p", text: "Մոդուլի յուրաքանչյուր հիմնական պնդում հիմնված է ստորև բերված աղբյուրների վրա։" },
         { k: "sources", items: [

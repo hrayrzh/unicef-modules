@@ -37,7 +37,7 @@ function StarIcon() {
  * в гейте D9. <details> взят намеренно: раскрытие работает без JS и
  * доступно с клавиатуры.
  */
-function Aside({ kind, title, text, items, onOpenHelp }) {
+function Aside({ kind, title, text, items, foot, onOpenHelp }) {
   const R = (t) => renderInline(t, onOpenHelp);
   const isTip = kind === 'tip';
   return (
@@ -55,6 +55,9 @@ function Aside({ kind, title, text, items, onOpenHelp }) {
             <span>{renderInline(t)}</span>
           </div>
         ))}
+        {/* Строка под списком, не пунктом: «աղբյուրը որպես կետ պետք չի դնել,
+            ուղղակի ներքևում թող գրվի» (финальное ревью, 20.11). */}
+        {foot && <p className="ms-aside-foot">{renderInline(foot)}</p>}
       </div>
     </details>
   );
@@ -223,7 +226,9 @@ export default function Block({ block: b, mod, scope, step, index, state, update
           const body = (
             <>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontSize: 15, fontWeight: 600, color: '#151A21' }}>{it.title}</span>
+                {/* `em` — название материала курсивом, `tail` — авторы после него:
+                    «CyberChat (2026). Նյութի անունը իտալիկով, որ առանձնանա». */}
+                <span style={{ fontSize: 15, fontWeight: 600, color: '#151A21' }}>{it.title}{it.em && <em>{it.em}</em>}{it.tail}</span>
                 {it.url && <span style={{ display: 'inline-flex', color: '#1CABE2' }}><LinkIcon size={14} /></span>}
               </div>
               <div style={{ marginTop: 5, fontSize: 13, lineHeight: 1.6, color: '#5A6270' }}>{it.meta}</div>
@@ -261,7 +266,7 @@ export default function Block({ block: b, mod, scope, step, index, state, update
   // разрывать основной текст, и не участвуют в гейте (D9) — модуль нельзя
   // застопорить на факультативном блоке.
   if (b.k === 'did' || b.k === 'tip') {
-    return wrap(<Aside kind={b.k} title={b.title} text={b.text} items={b.items} onOpenHelp={onOpenHelp} />);
+    return wrap(<Aside kind={b.k} title={b.title} text={b.text} items={b.items} foot={b.foot} onOpenHelp={onOpenHelp} />);
   }
 
   // Источники в конце модуля. Требование №39 просило описание по наведению,
