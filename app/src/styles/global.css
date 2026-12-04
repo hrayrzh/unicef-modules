@@ -155,6 +155,84 @@ button { font-family: inherit; }
   .ms-sim-side { display: none; }
 }
 
+/* Экран выбора модуля (SelectPage). Сверху вниз: шапка, колода карточек,
+   текст модуля с кнопкой, кнопки «Նախորդ / Հաջորդ», подвал с логотипами.
+   Всё закреплено (fixed), поэтому место под колоду считается от высоты
+   экрана: она занимает то, что осталось между шапкой (--head) и текстом
+   модуля (--cta-room — сам текст, кнопки и зазоры), и стоит посередине
+   этого промежутка. --foot — высота подвала, её ставит SelectPage по
+   замеру: текст дисклеймера переносится по-разному на разной ширине. */
+.ms-select { --foot: 118px; --head: 84px; --gap-b: clamp(18px, 3vh, 34px); --cta-room: 356px; --row-w: min(1100px, 94vw); }
+.ms-select-cta, .ms-footer-nav { bottom: calc(var(--foot) + var(--gap-b)); }
+.ms-deck-stage {
+  --space: calc(100dvh - var(--foot) - var(--gap-b) - var(--cta-room) - var(--head));
+  --ch: clamp(170px, min(52vw, var(--space)), 620px);
+  --cw: calc(var(--ch) * .75);
+  --R: calc(var(--ch) * 1.85);
+  top: calc(var(--head) + var(--space) / 2 + var(--R));
+}
+/* Маленькая карточка (невысокий экран): название на ней не влезает и
+   обрезалось посреди слова. Остаются подпись и номер — то же название
+   крупно написано прямо под колодой. */
+.ms-deck-card { container-type: size; }
+@container (max-height: 190px) { .ms-deck-title { display: none; } }
+/* До замера подвала карточки не анимируются (SelectPage › is-measured). */
+.ms-select:not(.is-measured) .ms-deck-stage > div { transition: none !important; }
+/* Невысокий экран ноутбука (1366×768 с панелями браузера — ~650px):
+   аннотация прячется, как на телефоне, заголовок меньше — иначе карточка
+   становится марочкой. */
+@media (min-width: 861px) and (max-height: 820px) {
+  .ms-select { --cta-room: 250px; }
+  .ms-select-blurb { display: none; }
+  .ms-select-title { font-size: clamp(26px, 2.6vw, 34px) !important; letter-spacing: -1px !important; }
+  .ms-select-actions { margin-top: 20px !important; }
+}
+
+/* Подвал: логотипы и дисклеймер на светлой плашке цвета карточек.
+   Логотипы — в своих цветах (MDI чёрный, CyberHUB серый, Izmirlian синий
+   на прозрачном фоне): на тёмном экране они пропали бы, а перекрашивать
+   чужие знаки и герб нельзя. Ширина — как у ряда «Նախորդ / Հաջորդ». */
+.ms-credits {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 32;
+  display: flex; justify-content: center;
+  padding: 0 0 calc(16px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  animation: msFadeIn .9s ease .1s both;
+}
+.ms-credits-card {
+  pointer-events: auto;
+  width: var(--row-w);
+  display: flex; align-items: center; gap: 26px;
+  padding: 14px 28px;
+  border-radius: 16px;
+  background: #F7F5F0;
+  box-shadow: 0 28px 60px -36px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.08);
+}
+.ms-credits-logos {
+  --lh: 46px; /* высота логотипа; у каждого свой множитель --k (credits.js) */
+  display: flex; align-items: center; justify-content: center; gap: 28px;
+  margin: 0; padding: 0; list-style: none; flex-shrink: 0;
+}
+.ms-credits-logos li { display: flex; }
+.ms-credits-logos img {
+  display: block; height: calc(var(--lh) * var(--k, 1)); width: auto;
+  -webkit-user-drag: none;
+}
+.ms-credits-rule { flex-shrink: 0; align-self: stretch; width: 1px; margin: 4px 0; background: rgba(21,26,33,.13); }
+.ms-credits-text { margin: 0; font-size: 12px; line-height: 1.55; color: #535C6A; }
+@media (prefers-reduced-motion: reduce) { .ms-credits { animation: none; } }
+@media (min-width: 861px) and (max-width: 1180px) {
+  .ms-credits-card { gap: 20px; padding: 12px 22px; }
+  .ms-credits-logos { --lh: 36px; gap: 20px; }
+}
+/* Большой экран: плашка не должна теряться под крупной колодой. */
+@media (min-width: 1500px) and (min-height: 860px) {
+  .ms-select { --row-w: min(1280px, 90vw); }
+  .ms-credits-card { padding: 16px 32px; gap: 30px; }
+  .ms-credits-logos { --lh: 52px; gap: 34px; }
+  .ms-credits-text { font-size: 13px; }
+}
+
 /* D4 — mobile. The reader collapses to a single column and the sidebar
    becomes a horizontal scroller above the content. */
 @media (max-width: 860px) {
@@ -278,18 +356,53 @@ button { font-family: inherit; }
        `100dvh` считает по-настоящему видимую высоту и меняется вместе с
        адресной строкой. Запас увеличен с 440 до 470px: заголовок модуля
        на узком экране переносится на две строки. */
-    --ch: clamp(140px, calc(100dvh - 470px), 330px) !important;
-    top: calc(66px + 3vh + var(--ch) / 2 + var(--R)) !important;
+    /* 2026-12-04: внизу появился подвал с логотипами (--foot), кнопки и
+       текст поднялись на его высоту — на столько же меньше и карточка.
+       Карточка стоит посередине свободного места, а не прижата к шапке:
+       на планшете (768–860) под ней было ~240px пустоты, поэтому и
+       предел — не 330px, а до 520px, но не шире 85vw (на телефоне это
+       те же ~330px). */
+    --space-m: calc(100dvh - var(--cta-room-m, 450px) - var(--foot));
+    --ch: clamp(var(--ch-min, 120px), min(var(--space-m), 85vw), 520px) !important;
+    top: calc(66px + 3vh + max(var(--ch), var(--space-m)) / 2 + var(--R)) !important;
   }
   /* Текстовый блок ужат: аннотация спрятана (подзаголовок остаётся),
      заголовок меньше. Иначе блок в 350px упирался в карточку. */
-  .ms-select-cta { bottom: 96px !important; width: min(620px, 92vw) !important; }
+  .ms-select-cta { bottom: calc(var(--foot) + 76px) !important; width: min(620px, 92vw) !important; }
   .ms-select-title { font-size: 26px !important; letter-spacing: -.8px !important; margin-top: 10px !important; }
   .ms-select-sub { font-size: 14.5px !important; }
   .ms-select-blurb { display: none; }
   .ms-select-actions { margin-top: 18px !important; }
-  .ms-footer-nav { bottom: 16px !important; gap: 8px; }
+  .ms-footer-nav { bottom: calc(var(--foot) + 10px) !important; gap: 8px; }
   .ms-footer-nav button { font-size: 11.5px !important; padding: 9px 12px !important; }
+  /* Подвал: логотипы рядом, текст под ними. Плашка почти во всю ширину. */
+  .ms-credits { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .ms-credits-card { width: calc(100vw - 20px); flex-direction: column; gap: 9px; padding: 12px 14px 11px; border-radius: 14px; }
+  .ms-credits-rule { display: none; }
+  .ms-credits-logos { --lh: clamp(27px, 7.4vw, 40px); gap: clamp(10px, 4.4vw, 28px); }
+  .ms-credits-text { font-size: 10.5px; line-height: 1.45; text-align: center; max-width: 520px; }
+}
+/* Невысокий телефон (360×640, iPhone SE, любой телефон с панелями
+   браузера): верхняя подпись «ՄՈԴՈՒԼ N» убирается — она дословно повторяет
+   подпись на карточке; подвал плотнее. --cta-room-m — сколько занимают
+   текст модуля и кнопки под колодой (см. .ms-deck-stage выше). */
+@media (max-width: 860px) and (max-height: 740px) {
+  .ms-select { --cta-room-m: 410px; }
+  .ms-select-kicker { display: none; }
+  .ms-select-title { margin-top: 0 !important; }
+  .ms-credits-card { gap: 7px; padding: 10px 12px 9px; }
+  .ms-credits-logos { --lh: 26px; }
+  .ms-credits-text { font-size: 10px; line-height: 1.4; }
+}
+/* Совсем низкий (iPhone SE с панелями Safari — ~550px): и подзаголовок. */
+@media (max-width: 860px) and (max-height: 620px) {
+  .ms-select { --cta-room-m: 376px; }
+  .ms-select-sub { display: none; }
+}
+/* 320px (первый iPhone SE): длинное название модуля шло в три строки. */
+@media (max-width: 340px) {
+  .ms-select { --ch-min: 96px; }
+  .ms-select-title { font-size: 22px !important; }
 }
 
 /* Экран симулятора меняется без анимации вообще. Любое движение — въезд,

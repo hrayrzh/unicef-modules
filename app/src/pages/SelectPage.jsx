@@ -4,6 +4,7 @@ import { MODULES } from '../data/module01';
 import { useProgressStore } from '../store/progress';
 import { reducedMotion } from '../components/ix/shared';
 import { CARD_GLOW, READER_GLOW, readerGlowScale } from '../readerGlow';
+import { LOGOS, DISCLAIMER } from '../data/credits';
 
 const ANGLE_STEP = 20; // was an editor-tunable prop in the source design
 
@@ -49,6 +50,32 @@ export default function SelectPage() {
     if (!el || reducedMotion()) { navigate(`/module/${active + 1}`); return; }
     setLaunch({ dir: 'open', i: active, rect: el.getBoundingClientRect() });
   }, [active, navigate, launch]);
+
+  // Высота подвала с логотипами → `--foot` на корне. От неё отсчитываются
+  // кнопки, текст модуля и место под колоду (global.css › ms-deck-stage):
+  // текст дисклеймера переносится по-разному на разной ширине, и любое
+  // число, вписанное руками, на каком-то экране дало бы наложение.
+  // Эффект стоит ПЕРВЫМ: эффект возврата из читалки ниже мерит карточку,
+  // и к этому моменту колода уже должна стоять на своём месте.
+  // Переходы колоды включаются кадром позже (класс is-measured): иначе
+  // смена --foot после первого расчёта анимировала бы карточки на загрузке.
+  const rootRef = useRef(null);
+  const footRef = useRef(null);
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const foot = footRef.current;
+    if (!root || !foot) return undefined;
+    const measure = () => root.style.setProperty('--foot', `${Math.ceil(foot.getBoundingClientRect().height)}px`);
+    measure();
+    const raf = requestAnimationFrame(() => root.classList.add('is-measured'));
+    let ro = null;
+    if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(measure); ro.observe(foot); }
+    else window.addEventListener('resize', measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      if (ro) ro.disconnect(); else window.removeEventListener('resize', measure);
+    };
+  }, []);
 
   // Back from the reader: the sheet starts full screen and shrinks into the
   // card of the module that was just closed.
@@ -133,6 +160,8 @@ export default function SelectPage() {
 
   return (
     <div
+      ref={rootRef}
+      className="ms-select"
       style={{ position: 'relative', height: '100dvh', overflow: 'hidden', touchAction: 'pan-y', userSelect: 'none' }}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
@@ -188,14 +217,11 @@ export default function SelectPage() {
       </div>
 
       {/* The arc of cards */}
+      {/* Размер и место колоды — в global.css (.ms-deck-stage): они зависят
+          от высоты подвала с логотипами. */}
       <div
         className="ms-deck-stage"
-        style={{
-          position: 'fixed', left: '50%', top: 'calc(31vh + var(--R))', width: 0, height: 0, zIndex: 20,
-          '--ch': 'clamp(220px, min(52vw, 45vh), 620px)',
-          '--cw': 'calc(var(--ch) * 0.75)',
-          '--R': 'calc(var(--ch) * 1.85)',
-        }}
+        style={{ position: 'fixed', left: '50%', width: 0, height: 0, zIndex: 20 }}
       >
         {MODULES.map((m, i) => {
           const d = i - active;
@@ -227,6 +253,7 @@ export default function SelectPage() {
             >
               <div
                 ref={(el) => { cardRefs.current[i] = el; }}
+                className="ms-deck-card"
                 style={{
                   position: 'relative', width: '100%', height: '100%', borderRadius: 18, overflow: 'hidden',
                   background: '#F7F5F0',
@@ -249,7 +276,7 @@ export default function SelectPage() {
                   <div style={{ fontFamily: "'Spectral', serif", fontSize: 'calc(var(--ch) * .25)', lineHeight: .8, fontWeight: 600, letterSpacing: '-.04em', color: '#151A21', marginTop: 'auto' }}>
                     {String(i + 1).padStart(2, '0')}
                   </div>
-                  <div style={{ marginTop: 'calc(var(--ch) * .04)', fontSize: 'max(13px, calc(var(--ch) * .057))', lineHeight: 1.2, fontWeight: 600, letterSpacing: '-.5px', color: '#151A21' }}>
+                  <div className="ms-deck-title" style={{ marginTop: 'calc(var(--ch) * .04)', fontSize: 'max(13px, calc(var(--ch) * .057))', lineHeight: 1.2, fontWeight: 600, letterSpacing: '-.5px', color: '#151A21' }}>
                     {m.title}
                   </div>
                 </div>
@@ -260,9 +287,9 @@ export default function SelectPage() {
       </div>
 
       {/* Active module summary + CTA */}
-      <div className="ms-select-cta" style={{ position: 'fixed', left: '50%', bottom: '3.4vh', transform: 'translateX(-50%)', zIndex: 30, width: 'min(620px, 80vw)', textAlign: 'center' }}>
+      <div className="ms-select-cta" style={{ position: 'fixed', left: '50%', transform: 'translateX(-50%)', zIndex: 30, width: 'min(620px, 80vw)', textAlign: 'center' }}>
         <div style={{ animation: 'msRise .5s cubic-bezier(.2,.85,.2,1) both' }}>
-          <div style={{ fontSize: 11.5, letterSpacing: '.18em', textTransform: 'uppercase', color: a.accent, transition: 'color .5s' }}>{a.kicker}</div>
+          <div className="ms-select-kicker" style={{ fontSize: 11.5, letterSpacing: '.18em', textTransform: 'uppercase', color: a.accent, transition: 'color .5s' }}>{a.kicker}</div>
           <h1 className="ms-select-title" style={{ margin: '14px 0 0', fontSize: 'clamp(28px, 3.4vw, 44px)', lineHeight: 1.08, letterSpacing: '-1.6px', fontWeight: 600 }}>{a.title}</h1>
           {a.subtitle && (
             <p className="ms-select-sub" style={{ margin: '10px auto 0', maxWidth: 520, fontSize: 15.5, lineHeight: 1.4, color: '#C7CEDA', fontWeight: 400 }}>{a.subtitle}</p>
@@ -304,7 +331,7 @@ export default function SelectPage() {
       </div>
 
       {/* Prev / next */}
-      <div className="ms-footer-nav" style={{ position: 'fixed', left: '50%', bottom: '3.4vh', transform: 'translateX(-50%)', zIndex: 31, width: 'min(1100px, 94vw)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', pointerEvents: 'none' }}>
+      <div className="ms-footer-nav" style={{ position: 'fixed', left: '50%', transform: 'translateX(-50%)', zIndex: 31, width: 'var(--row-w)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', pointerEvents: 'none' }}>
         <button
           className="ms-card-btn"
           onClick={() => jump(active - 1)}
@@ -330,6 +357,26 @@ export default function SelectPage() {
           <span style={{ fontSize: 15 }}>→</span>
         </button>
       </div>
+
+      {/* Логотипы и дисклеймер (data/credits.js). Светлая плашка: логотипы
+          показываются в своих цветах, на тёмном фоне половина из них не видна,
+          а перекрашивать чужие знаки и герб нельзя. */}
+      <footer ref={footRef} className="ms-credits">
+        <div className="ms-credits-card">
+          <ul className="ms-credits-logos">
+            {LOGOS.map((l) => (
+              <li key={l.alt} style={{ '--k': l.k }}>
+                <img src={l.src} alt={l.alt} width={Math.round(l.ratio * 100)} height={100} decoding="async" draggable={false} />
+              </li>
+            ))}
+          </ul>
+          <span className="ms-credits-rule" aria-hidden="true" />
+          {/* Слова с дефисом («CyberHUB-AM-ի») не разрываются между строками. */}
+          <p className="ms-credits-text">
+            {DISCLAIMER.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{part}</span> : part))}
+          </p>
+        </div>
+      </footer>
 
       {/* Лист перехода. Внутри — копия лица карточки на её месте: при открытии
           она гаснет, пока лист растёт, при возврате проявляется в конце. */}
